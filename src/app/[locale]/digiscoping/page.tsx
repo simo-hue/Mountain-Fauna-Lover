@@ -1,5 +1,6 @@
 import { Eye, Pause, ShieldCheck } from "lucide-react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ScopeStudy } from "@/components/cinematic/ScopeStudy";
 import { PageHero } from "@/components/layout/PageHero";
@@ -37,6 +38,7 @@ export default async function DigiscopingPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const { digiscoping } = await getMessages();
   const t = await getTranslations("digiscoping");
   const { graph, trail } = await buildPageSeo({
     locale,
@@ -77,7 +79,11 @@ export default async function DigiscopingPage({
         </div>
 
         <div className="mx-auto mt-16 max-w-7xl">
-          <ScopeStudy />
+          <NextIntlClientProvider
+            messages={{ digiscoping: { scope: digiscoping.scope } }}
+          >
+            <ScopeStudy />
+          </NextIntlClientProvider>
         </div>
 
         <div className="mx-auto mt-10 grid max-w-7xl gap-px overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/10 md:grid-cols-3">

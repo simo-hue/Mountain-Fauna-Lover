@@ -1,14 +1,19 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { socials } from "@/config/socials";
 import { Link, usePathname } from "@/i18n/navigation";
 
-export function Footer() {
+export function Footer({ initialYear }: { initialYear: number }) {
   const t = useTranslations("footer");
   const pathname = usePathname();
+  const [year, setYear] = useState(initialYear);
+
+  // A prebuilt page can still be served after New Year's Day.
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   if (pathname.endsWith("/link")) {
     return null;
@@ -19,7 +24,7 @@ export function Footer() {
       <div className="pointer-events-none absolute top-0 left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent" />
 
       <div className="mx-auto flex max-w-7xl flex-col gap-4 text-[0.6rem] tracking-[0.14em] text-white/28 uppercase sm:flex-row sm:items-center sm:justify-between">
-        <span>© {new Date().getFullYear()} Mountain Fauna Lover</span>
+        <span>© {year} Mountain Fauna Lover</span>
         
         <div className="flex flex-wrap items-center gap-4 sm:gap-6">
           {(["youtube", "instagram"] as const).map((social) => (

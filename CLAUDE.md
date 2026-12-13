@@ -26,15 +26,15 @@ Node.js 20+. There is **no test framework** configured — "verification" means 
 - next-intl with locales `["en", "it"]`, `defaultLocale: "en"`, `localePrefix: "always"`. Every page lives under `src/app/[locale]/...`; there is no un-prefixed public route.
 - **`src/proxy.ts` is the middleware.** Next.js 16 renamed `middleware.ts` → `proxy.ts`; it runs next-intl's middleware for locale detection/redirects. Don't recreate `middleware.ts`.
 - Config lives in `src/i18n/`: `routing.ts` (locales + `MFL_LOCALE` cookie), `request.ts` (loads `src/messages/{locale}.json`), `navigation.ts` (locale-aware nav helpers).
-- **Always import `Link`, `useRouter`, `usePathname`, `redirect` from `@/i18n/navigation`** — never from `next/link` / `next/navigation` — or locale prefixing breaks. (Exception: `not-found.tsx`, which is outside the locale tree.)
+- **Always import `Link`, `useRouter`, `usePathname`, `redirect` from `@/i18n/navigation`** — never from `next/link` / `next/navigation` — or locale prefixing breaks. (Exception: `global-not-found.tsx`, which is outside the locale tree.)
 - Strings live in `src/messages/en.json` + `it.json` (keep keys in sync). Server components/pages call `getTranslations`; client components call `useTranslations`. Pages call `setRequestLocale(locale)` for static rendering.
 
 ### framer-motion — strict LazyMotion (easy to break)
 `MotionProvider` wraps the app in `<LazyMotion features={domAnimation} strict>`. In strict mode `motion.*` **throws at runtime**. Always `import { m } from "framer-motion"` and use `<m.div>`, `<m.section>`, etc. Hooks (`useScroll`, `useTransform`, `useInView`, `AnimatePresence`) still import normally.
 
 ### Layout composition
-- `src/app/layout.tsx` (root): `<html>`/`<body>`, fonts (Geist sans → `--font-geist`, Cormorant Garamond serif → `--font-editorial`), global metadata base, Vercel `<Analytics>`, consent-gated `<GoogleAnalytics>`, and an inline script that unregisters any stale service worker.
-- `src/app/[locale]/layout.tsx`: `NextIntlClientProvider` + `PageShell`, plus `generateStaticParams` for both locales.
+- `src/app/[locale]/layout.tsx` is the root layout. It uses the route locale to prerender each language and supplies navigation, footer and cookie-banner messages to `PageShell`. Interactive page components receive their own translation namespaces.
+- `src/components/layout/SiteDocument.tsx` supplies the document language, fonts, analytics and service worker cleanup for localized pages and the custom 404. Shared metadata lives in `src/lib/metadata.ts`.
 - `PageShell` = `CustomCursor` + `Navbar` + `<main>` + `Footer` + `CookieConsent`, all inside `MotionProvider`.
 - `src/app/[locale]/template.tsx` adds the per-navigation opacity/blur fade.
 

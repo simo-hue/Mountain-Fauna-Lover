@@ -6,7 +6,9 @@ import { useTranslations } from "next-intl";
 
 import { socials } from "@/config/socials";
 
+import { AmbientVideo } from "../cinematic/AmbientVideo";
 import { AmbientSoundToggle } from "../cinematic/AmbientSoundToggle";
+import { CinematicSection } from "../cinematic/CinematicSection";
 import { FogLayer } from "../cinematic/FogLayer";
 import MountainScene3D from "../cinematic/MountainScene3D";
 import { ObservationLens } from "../cinematic/ObservationLens";
@@ -16,20 +18,15 @@ export function HeroSection() {
   const t = useTranslations("home");
 
   return (
-    <section className="noise relative min-h-[100svh] overflow-hidden bg-black">
+    <CinematicSection className="noise relative min-h-[100svh] overflow-hidden bg-black">
+      <link rel="preload" as="image" href="/images/backgrounds/alpine-night.webp" />
       <div className="alpine-night-bg absolute inset-0 scale-[1.03] bg-cover bg-center" />
-      <video
-        className="absolute inset-0 hidden size-full object-cover opacity-70 motion-reduce:hidden md:block"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
+      <AmbientVideo
+        className="absolute inset-0 hidden size-full object-cover opacity-70 md:motion-safe:block"
+        media="(min-width: 48rem) and (prefers-reduced-motion: no-preference)"
+        src="/videos/alpine-background.mp4"
         poster="/images/backgrounds/alpine-night.webp"
-        aria-hidden="true"
-      >
-        <source src="/videos/alpine-background.mp4" type="video/mp4" />
-      </video>
+      />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.72)_0%,rgba(0,0,0,.22)_55%,rgba(0,0,0,.5)_100%),linear-gradient(180deg,rgba(0,0,0,.48)_0%,rgba(0,0,0,.05)_48%,#030303_100%)]" />
       <div className="absolute inset-0 hidden lg:block">
         <MountainScene3D />
@@ -116,6 +113,6 @@ export function HeroSection() {
           <AmbientSoundToggle />
         </div>
       </div>
-    </section>
+    </CinematicSection>
   );
 }

@@ -5,23 +5,24 @@ import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
 import { useTranslations } from "next-intl";
 
+import { AmbientVideo } from "./AmbientVideo";
 import { FogLayer } from "./FogLayer";
 
 const SESSION_KEY = "mfl-intro-seen";
 
 export function LogoPortalIntro() {
   const t = useTranslations("cinematic.portal");
-  const [visible, setVisible] = useState(true);
+  const [phase, setPhase] = useState<"playing" | "exiting" | "seen">("playing");
   const [canSkip, setCanSkip] = useState(false);
 
   const finish = () => {
     window.sessionStorage.setItem(SESSION_KEY, "true");
-    setVisible(false);
+    setPhase("exiting");
   };
 
   useEffect(() => {
     if (window.sessionStorage.getItem(SESSION_KEY)) {
-      setVisible(false);
+      setPhase("seen");
       return;
     }
 
@@ -43,9 +44,11 @@ export function LogoPortalIntro() {
     };
   }, []);
 
+  if (phase === "seen") return null;
+
   return (
     <AnimatePresence>
-      {visible && (
+      {phase === "playing" && (
         <m.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.22, filter: "blur(16px)" }}
@@ -55,18 +58,12 @@ export function LogoPortalIntro() {
           aria-modal="true"
           aria-label={t("label")}
         >
-          <video
-            className="absolute inset-0 hidden size-full object-cover opacity-20 motion-reduce:hidden sm:block"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
+          <AmbientVideo
+            className="absolute inset-0 hidden size-full object-cover opacity-20 sm:motion-safe:block"
+            media="(min-width: 40rem) and (prefers-reduced-motion: no-preference)"
+            src="/videos/hero-fog.mp4"
             poster="/images/backgrounds/fog-mountain.webp"
-            aria-hidden="true"
-          >
-            <source src="/videos/hero-fog.mp4" type="video/mp4" />
-          </video>
+          />
           <div className="scope-grid absolute inset-0 opacity-50" />
           <FogLayer strength="strong" />
           <m.div

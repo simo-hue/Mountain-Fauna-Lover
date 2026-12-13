@@ -6,7 +6,8 @@ import {
   PackageSearch,
   Trees,
 } from "lucide-react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 
 import { CollaborationForm } from "@/components/forms/CollaborationForm";
 import { PageHero } from "@/components/layout/PageHero";
@@ -54,6 +55,7 @@ export default async function CollaborationPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const { collaboration } = await getMessages();
   const t = await getTranslations("collaboration");
   const { graph, trail } = await buildPageSeo({
     locale,
@@ -125,7 +127,11 @@ export default async function CollaborationPage({
               {siteConfig.email}
             </a>
           </div>
-          <CollaborationForm />
+          <NextIntlClientProvider
+            messages={{ collaboration: { form: collaboration.form } }}
+          >
+            <CollaborationForm />
+          </NextIntlClientProvider>
         </div>
       </section>
 

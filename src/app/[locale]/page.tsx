@@ -1,4 +1,9 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 
 import { LogoPortalIntro } from "@/components/cinematic/LogoPortalIntro";
 import { CollaborationPreview } from "@/components/sections/CollaborationPreview";
@@ -36,19 +41,29 @@ export default async function Home({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const { home, cinematic, videos, gear } = await getMessages();
 
   return (
     <>
       <StructuredData locale={locale} />
-      <LogoPortalIntro />
-      <HeroSection />
-      <IdentityStatement />
-      <FeaturedVideosPreview />
-      <DigiscopingPreview />
-      <FounderPreview />
-      <GearPreview />
-      <StatsSection />
-      <CollaborationPreview />
+      <NextIntlClientProvider
+        messages={{
+          home,
+          cinematic,
+          videos: { categories: videos.categories, items: videos.items },
+          gear: { items: gear.items },
+        }}
+      >
+        <LogoPortalIntro />
+        <HeroSection />
+        <IdentityStatement />
+        <FeaturedVideosPreview />
+        <DigiscopingPreview />
+        <FounderPreview />
+        <GearPreview />
+        <StatsSection />
+        <CollaborationPreview />
+      </NextIntlClientProvider>
       <FaqSection locale={locale} namespace="faq.home" />
     </>
   );

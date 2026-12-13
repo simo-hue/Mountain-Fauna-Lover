@@ -1,4 +1,5 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PageHero } from "@/components/layout/PageHero";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -33,6 +34,7 @@ export default async function VideosPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const { videos } = await getMessages();
   const t = await getTranslations("videos.page");
   const tv = await getTranslations("videos");
 
@@ -76,7 +78,9 @@ export default async function VideosPage({
               {t("manual")}
             </p>
           </div>
-          <VideoGrid />
+          <NextIntlClientProvider messages={{ videos }}>
+            <VideoGrid />
+          </NextIntlClientProvider>
         </div>
       </section>
     </>

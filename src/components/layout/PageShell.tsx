@@ -22,7 +22,7 @@ export function PageShell({ children }: { children: ReactNode }) {
         <CustomCursor />
         <Navbar />
         <main id="main-content">{children}</main>
-        <Footer />
+        <Footer initialYear={new Date().getFullYear()} />
         <CookieConsent />
       </MotionProvider>
     </div>

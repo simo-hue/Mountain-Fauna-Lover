@@ -1,7 +1,46 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import type { AppLocale } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
+
+export const siteMetadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
+  applicationName: siteConfig.name,
+  title: {
+    default: siteConfig.name,
+    template: `%s | ${siteConfig.name}`,
+  },
+  keywords: [
+    "Mountain Fauna Lover",
+    "digiscoping",
+    "wildlife observation",
+    "Trentino-Alto Adige",
+    "Val di Rabbi",
+    "Stelvio National Park",
+    "alpine wildlife",
+  ],
+  authors: [{ name: siteConfig.founder }],
+  creator: siteConfig.founder,
+  robots: {
+    index: true,
+    follow: true,
+  },
+  verification: {
+    google: "vaX85JUOj5liB0cYr88FW_xfLqmWiL0oi734QkgP0D4",
+    // Bing Webmaster Tools.
+    other: {
+      "msvalidate.01": "55E98042DC86F29F9660459CF15D130F",
+    },
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
+
+export const siteViewport: Viewport = {
+  themeColor: "#030303",
+  colorScheme: "dark",
+};
 
 type MetadataInput = {
   locale: AppLocale;

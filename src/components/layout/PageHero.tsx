@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { CinematicSection } from "../cinematic/CinematicSection";
 import { FogLayer } from "../cinematic/FogLayer";
 import { SnowParticles } from "../cinematic/SnowParticles";
 import { BrandMark } from "../ui/BrandMark";
@@ -20,17 +21,21 @@ export function PageHero({
   breadcrumb?: ReactNode;
 }) {
   return (
-    <section
+    <CinematicSection
       className={`noise relative overflow-hidden border-b border-white/8 px-5 pt-36 sm:px-8 sm:pt-44 ${
         compact ? "pb-20 sm:pb-24" : "pb-28 sm:pb-36"
       }`}
     >
+      <link rel="preload" as="image" href="/images/backgrounds/alpine-night.webp" />
       <div className="alpine-night-bg absolute inset-0 bg-cover bg-center opacity-28" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-[#030303]/70 to-[#030303]" />
       <div className="scope-grid absolute inset-0 opacity-20" />
       <FogLayer strength="soft" />
       <SnowParticles />
-      <BrandMark className="absolute right-4 bottom-4 size-16 opacity-30 sm:right-8 sm:bottom-8 sm:size-24" />
+      <BrandMark
+        sizes="(min-width: 40rem) 6rem, 4rem"
+        className="absolute right-4 bottom-4 size-16 opacity-30 sm:right-8 sm:bottom-8 sm:size-24"
+      />
       <div className="relative mx-auto max-w-7xl">
         {breadcrumb}
         <div className="mb-7 flex items-center gap-3">
@@ -44,6 +49,6 @@ export function PageHero({
           {description}
         </p>
       </div>
-    </section>
+    </CinematicSection>
   );
 }

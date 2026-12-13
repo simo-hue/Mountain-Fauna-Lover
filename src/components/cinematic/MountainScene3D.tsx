@@ -5,7 +5,7 @@ export default function MountainScene3D() {
       aria-hidden="true"
     >
       <svg
-        className="mountain-wireframe-float size-full"
+        className="size-full"
         viewBox="0 0 1200 760"
         preserveAspectRatio="xMidYMid slice"
         role="img"

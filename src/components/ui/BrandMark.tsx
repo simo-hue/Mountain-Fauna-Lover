@@ -1,7 +1,13 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-export function BrandMark({ className }: { className?: string }) {
+export function BrandMark({
+  className,
+  sizes,
+}: {
+  className?: string;
+  sizes: string;
+}) {
   return (
     <div className={cn("relative overflow-hidden rounded-full", className)}>
       <Image
@@ -9,7 +15,7 @@ export function BrandMark({ className }: { className?: string }) {
         alt="Mountain Fauna Logo"
         fill
         className="object-contain"
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        sizes={sizes}
       />
     </div>
   );
