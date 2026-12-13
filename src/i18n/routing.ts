@@ -5,6 +5,8 @@ export const routing = defineRouting({
   defaultLocale: "en",
   localePrefix: "always",
   localeDetection: true,
+  // Pages and the sitemap publish canonical alternates, including Italian x-default.
+  alternateLinks: false,
   localeCookie: {
     name: "MFL_LOCALE",
     maxAge: 60 * 60 * 24 * 365,

@@ -18,7 +18,7 @@ const routes = [
 // Stable revision marker. Bump this when site content materially changes so
 // <lastmod> stays honest instead of resetting to the build time on every
 // unrelated deploy (which trains crawlers to ignore the signal).
-const LAST_CONTENT_REVISION = new Date("2026-06-25");
+const LAST_CONTENT_REVISION = new Date("2026-12-13");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routing.locales.flatMap((locale) =>

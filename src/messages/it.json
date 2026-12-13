@@ -37,27 +37,27 @@
   },
   "metadata": {
     "home": {
-      "title": "Mountain Fauna Lover — Fauna, Digiscoping e Storie Alpine",
-      "description": "Attraverso la mia lente, un viaggio a 360° nel cuore selvaggio delle Alpi. Fauna, digiscoping, sci ed esplorazione della montagna dal Trentino-Alto Adige."
+      "title": "Fauna alpina e digiscoping in Trentino | Mountain Fauna Lover",
+      "description": "Osserva cervi e camosci con Mattioli Simone. Filmati e racconti di digiscoping dalla Val di Rabbi e dal Parco Nazionale dello Stelvio."
     },
     "founder": {
-      "title": "Fondatore — Mattioli Simone",
-      "description": "Conosci Mattioli Simone, l'appassionato di montagna e fauna dietro Mountain Fauna Lover."
+      "title": "Mattioli Simone, fondatore di Mountain Fauna Lover",
+      "description": "Conosci Mattioli Simone e il suo progetto di osservazione della fauna alpina tra la Val di Rabbi e il Parco Nazionale dello Stelvio."
     },
     "digiscoping": {
-      "title": "Digiscoping — Rispetto a Distanza",
-      "description": "Scopri il digiscoping come modo paziente e rispettoso di osservare e documentare la fauna alpina da lontano."
+      "title": "Digiscoping in Val di Rabbi: come osservare la fauna alpina",
+      "description": "Come si filma la fauna attraverso un cannocchiale? Mattioli Simone racconta la sua tecnica, l’attrezzatura e il rispetto delle distanze in montagna."
     },
     "videos": {
-      "title": "video Alpini",
-      "description": "Una raccolta curata di video cinematografici su fauna, digiscoping, sci ed esplorazione delle Alpi."
+      "title": "Video di fauna alpina e sci in Val di Rabbi | Mountain Fauna Lover",
+      "description": "Guarda i cuccioli di camoscio in Val di Rabbi, il bramito dei cervi e le uscite sugli sci e in e-bike nei film di Mattioli Simone."
     },
     "gear": {
-      "title": "Attrezzatura da Campo",
-      "description": "Gli strumenti di osservazione, ripresa, montagna e montaggio dietro Mountain Fauna Lover."
+      "title": "Attrezzatura per il digiscoping e le riprese in montagna",
+      "description": "Il cannocchiale Swarovski ATX 115 mm, il treppiede in carbonio e gli strumenti che Mattioli Simone usa per filmare la fauna alpina."
     },
     "collaboration": {
-      "title": "Collaborazioni",
+      "title": "Collaborazioni outdoor in Trentino | Mountain Fauna Lover",
       "description": "Collabora con Mountain Fauna Lover per racconti autentici outdoor, naturalistici, turistici e cinematografici."
     },
     "links": {
@@ -147,12 +147,13 @@
       "wildlife": "Fauna",
       "digiscoping": "Digiscoping",
       "ski": "Sci",
-      "exploration": "Esplorazione"
+      "exploration": "Esplorazione",
+      "offroad": "Fuoristrada"
     },
     "items": {
       "video01": {
-        "title": "Il Silenzio Prima del Cervo",
-        "description": "Un'osservazione paziente al limite del bosco alpino."
+        "title": "Un cervo ferito durante il bramito",
+        "description": "Nei boschi del Trentino, un cervo maschio avanza zoppicando durante la stagione degli amori."
       },
       "video02": {
         "title": "Attraverso il Cannocchiale",
@@ -163,8 +164,8 @@
         "description": "Seguendo la valle mentre la nebbia lascia la prima cresta."
       },
       "video04": {
-        "title": "Linee nell'Inverno",
-        "description": "Una discesa quieta nella geometria della neve alpina."
+        "title": "Defender 90 alla prova in fuoristrada",
+        "description": "In Val Pusteria metto alla prova il Defender 90 su rocce e pendii durante un’uscita con Euromix Motors Trento."
       },
       "video05": {
         "title": "Ritorno sugli sci in Val di Rabbi",

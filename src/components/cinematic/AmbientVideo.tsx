@@ -36,7 +36,10 @@ export function AmbientVideo({
       loop
       playsInline
       preload="none"
-      poster={poster}
+      // CSS displays the same poster before hydration and only fetches it
+      // for visible videos. Keep the native poster during playback setup.
+      style={{ background: `center / cover no-repeat url("${poster}")` }}
+      poster={active ? poster : undefined}
       aria-hidden="true"
     />
   );

@@ -37,27 +37,27 @@
   },
   "metadata": {
     "home": {
-      "title": "Mountain Fauna Lover — Wildlife, Digiscoping and Alpine Stories",
-      "description": "Through my lens, a 360° journey into the wild heart of the Alps. Wildlife observation, digiscoping, skiing and mountain exploration from Trentino-Alto Adige."
+      "title": "Alpine Wildlife and Digiscoping in Trentino | Mountain Fauna Lover",
+      "description": "Observe deer and chamois with Simone Mattioli through wildlife films and digiscoping field stories from Val di Rabbi and Stelvio National Park."
     },
     "founder": {
-      "title": "Founder — Mattioli Simone",
-      "description": "Meet Mattioli Simone, the mountain and wildlife enthusiast behind Mountain Fauna Lover."
+      "title": "Simone Mattioli, Founder of Mountain Fauna Lover",
+      "description": "Meet Simone Mattioli and discover how he films Alpine wildlife in Val di Rabbi and Stelvio National Park in Trentino, Italy."
     },
     "digiscoping": {
-      "title": "Digiscoping — Respect at a Distance",
-      "description": "Discover digiscoping as a patient, respectful way to observe and document alpine wildlife from afar."
+      "title": "Wildlife Digiscoping in Val di Rabbi | Mountain Fauna Lover",
+      "description": "How do you film wildlife through a spotting scope? Simone Mattioli explains his field technique, equipment and approach to observing Alpine animals from a distance."
     },
     "videos": {
-      "title": "Alpine Films",
-      "description": "A curated collection of cinematic wildlife, digiscoping, skiing and exploration videos from the Alps."
+      "title": "Alpine Wildlife and Ski Films from Val di Rabbi | Mountain Fauna Lover",
+      "description": "Watch young chamois in Val di Rabbi, hear rutting stags and follow Simone Mattioli on ski and e-bike trips through the Italian Alps."
     },
     "gear": {
-      "title": "Field Gear",
-      "description": "The observation, camera, mountain and editing tools behind Mountain Fauna Lover."
+      "title": "Field Gear for Digiscoping and Alpine Wildlife Filming",
+      "description": "Explore the Swarovski ATX 115 mm spotting scope, carbon tripod and field equipment Simone Mattioli uses to film Alpine wildlife."
     },
     "collaboration": {
-      "title": "Collaborate",
+      "title": "Outdoor Collaborations in Trentino | Mountain Fauna Lover",
       "description": "Collaborate with Mountain Fauna Lover on authentic outdoor, wildlife, tourism and cinematic mountain stories."
     },
     "links": {
@@ -147,12 +147,13 @@
       "wildlife": "Wildlife",
       "digiscoping": "Digiscoping",
       "ski": "Ski",
-      "exploration": "Exploration"
+      "exploration": "Exploration",
+      "offroad": "Off-road"
     },
     "items": {
       "video01": {
-        "title": "The Quiet Before the Deer",
-        "description": "A patient wildlife observation at the edge of the alpine forest."
+        "title": "An Injured Stag During the Rut",
+        "description": "In the woods of Trentino, a stag walks with a limp during the autumn rut."
       },
       "video02": {
         "title": "Through the Spotting Scope",
@@ -163,8 +164,8 @@
         "description": "Following the valley as fog lifts from the first ridge."
       },
       "video04": {
-        "title": "Lines Across Winter",
-        "description": "A quiet descent through the geometry of alpine snow."
+        "title": "Defender 90 Off-Road Test Drive",
+        "description": "I take the Defender 90 over rocks and steep slopes in Val Pusteria on an off-road drive with Euromix Motors Trento."
       },
       "video05": {
         "title": "Return to Skiing in Val di Rabbi",

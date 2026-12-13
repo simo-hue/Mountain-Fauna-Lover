@@ -26,7 +26,7 @@ export function GET() {
 - [Home](${siteUrl}/it): overview of the project, a 360° view of the Alps.
 - [Fondatore / Founder](${siteUrl}/it/founder): who Mattioli Simone is.
 - [Digiscoping](${siteUrl}/it/digiscoping): what digiscoping is and how it is practised with respect.
-- [Video](${siteUrl}/it/videos): nine curated alpine films (wildlife, digiscoping, ski, exploration).
+- [Video](${siteUrl}/it/videos): curated films (wildlife, digiscoping, ski, exploration).
 - [Attrezzatura / Gear](${siteUrl}/it/gear): the optics, cameras and equipment used.
 - [Collaborazioni / Collaboration](${siteUrl}/it/collaboration): how to propose a collaboration.
 - [Link](${siteUrl}/it/links): all social channels.
@@ -35,6 +35,10 @@ export function GET() {
 - [Home (English)](${siteUrl}/en)
 - [Founder (English)](${siteUrl}/en/founder)
 - [Digiscoping (English)](${siteUrl}/en/digiscoping)
+- [Films (English)](${siteUrl}/en/videos)
+- [Field equipment (English)](${siteUrl}/en/gear)
+- [Collaborations (English)](${siteUrl}/en/collaboration)
+- [Social channels (English)](${siteUrl}/en/links)
 
 ## Social profiles
 - YouTube: ${socials.youtube}

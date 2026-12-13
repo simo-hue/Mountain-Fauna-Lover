@@ -5,6 +5,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VideoGrid } from "@/components/videos/VideoGrid";
+import { videoPublications } from "@/config/video-publications";
 import { featuredVideos } from "@/config/videos";
 import type { AppLocale } from "@/i18n/routing";
 import { createPageMetadata } from "@/lib/metadata";
@@ -38,19 +39,22 @@ export default async function VideosPage({
   const t = await getTranslations("videos.page");
   const tv = await getTranslations("videos");
 
-  const resolvedVideos: ResolvedVideo[] = featuredVideos.map((video) => ({
-    id: video.id,
-    title: tv(video.titleKey),
-    description: tv(video.descriptionKey),
-    thumbnail: video.thumbnail,
-    watchUrl: video.youtubeUrl,
-    embedUrl: video.youtubeId
-      ? `https://www.youtube-nocookie.com/embed/${video.youtubeId}`
-      : null,
-    category: tv(`categories.${video.category}`),
-    uploadDate: video.uploadDate,
-    duration: video.duration,
-  }));
+  const resolvedVideos: ResolvedVideo[] = [];
+  for (const video of featuredVideos) {
+    const publication = video.youtubeId && videoPublications[video.youtubeId];
+    if (!publication) continue;
+
+    resolvedVideos.push({
+      id: video.id,
+      title: tv(video.titleKey),
+      description: tv(video.descriptionKey),
+      thumbnail: video.thumbnail,
+      watchUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
+      category: tv(`categories.${video.category}`),
+      ...publication,
+    });
+  }
 
   const { graph, trail } = await buildPageSeo({
     locale,

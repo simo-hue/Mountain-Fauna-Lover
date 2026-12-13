@@ -38,6 +38,7 @@ export function Navbar() {
         >
           <Link
             href="/"
+            onNavigate={() => setOpen(false)}
             className="focus-ring flex items-center gap-3 rounded-full -my-2.5"
             aria-label="Mountain Fauna Lover"
           >
@@ -107,6 +108,7 @@ export function Navbar() {
                 >
                   <Link
                     href={item.href}
+                    onNavigate={() => setOpen(false)}
                     className="focus-ring flex items-center justify-between py-5 text-2xl font-light tracking-tight text-white sm:text-4xl"
                   >
                     {t(item.labelKey)}

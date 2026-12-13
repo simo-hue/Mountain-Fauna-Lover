@@ -18,7 +18,7 @@ const { siteUrl } = siteConfig;
 export const schemaIds = {
   website: `${siteUrl}/#website`,
   organization: `${siteUrl}/#organization`,
-  person: `${siteUrl}/#person`,
+  person: `${socials.website}/#person`,
   logo: `${siteUrl}/#logo`,
   valDiRabbi: `${siteUrl}/#place-val-di-rabbi`,
   stelvio: `${siteUrl}/#place-stelvio`,
@@ -44,10 +44,10 @@ export type ResolvedVideo = {
   description: string;
   thumbnail: string;
   watchUrl: string;
-  embedUrl: string | null;
+  embedUrl: string;
   category: string;
-  uploadDate: string | null;
-  duration: string | null;
+  uploadDate: string;
+  duration: string;
 };
 
 /* -------------------------------------------------------------------------- */
@@ -254,34 +254,28 @@ export function videoNodes({
   locale: AppLocale;
   videos: ResolvedVideo[];
 }): JsonLdNode[] {
-  const objects: JsonLdNode[] = videos.map((video) => {
-    const node: JsonLdNode = {
-      "@type": "VideoObject",
-      "@id": `${siteUrl}/#video-${video.id}`,
-      name: video.title,
-      description: video.description,
-      thumbnailUrl: video.thumbnail,
-      inLanguage: "it-IT",
-      isFamilyFriendly: true,
-      genre: video.category,
-      creator: { "@id": schemaIds.person },
-      publisher: { "@id": schemaIds.organization },
-      contentLocation: { "@id": schemaIds.valDiRabbi },
-      url: localeUrl(locale, "/videos"),
-    };
-    if (video.embedUrl) {
-      node.embedUrl = video.embedUrl;
-      node.contentUrl = video.watchUrl;
-    }
-    // uploadDate is required for video rich results — emitted only when real.
-    if (video.uploadDate) node.uploadDate = video.uploadDate;
-    if (video.duration) node.duration = video.duration;
-    return node;
-  });
+  const archive = localeUrl(locale, "/videos");
+  const objects: JsonLdNode[] = videos.map((video) => ({
+    "@type": "VideoObject",
+    "@id": `${siteUrl}/#video-${video.id}`,
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: video.thumbnail,
+    inLanguage: "it-IT",
+    genre: video.category,
+    creator: { "@id": schemaIds.person },
+    publisher: { "@id": schemaIds.organization },
+    url: video.watchUrl,
+    embedUrl: video.embedUrl,
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+    isPartOf: { "@id": `${archive}#webpage` },
+  }));
 
   const itemList: JsonLdNode = {
     "@type": "ItemList",
-    "@id": `${localeUrl(locale, "/videos")}#itemlist`,
+    "@id": `${archive}#itemlist`,
+    mainEntityOfPage: { "@id": `${archive}#webpage` },
     name: siteConfig.name,
     numberOfItems: videos.length,
     itemListElement: videos.map((video, index) => ({

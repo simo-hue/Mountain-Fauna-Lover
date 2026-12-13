@@ -69,3 +69,7 @@ NEXT_PUBLIC_SITE_URL = https://mountain-fauna-lover.vercel.app
 ```
 
 Then redeploy. Without this, every production build logs a warning.
+
+## 2026-12-13 — Two film destinations
+
+- [ ] Provide the intended YouTube watch URL for **Il Silenzio Prima del Cervo** (video-01) and **Linee nell’Inverno** (video-04), one URL per title. Both currently open the channel’s Defender 90 off-road test (`wQrx2422wD8`). Both cards remain visible and are omitted from video structured data pending correction. The other seven films now have verified dates and durations, superseding the earlier nine-film metadata request.
